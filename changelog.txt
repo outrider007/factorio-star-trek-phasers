@@ -1,0 +1,96 @@
+---------------------------------------------------------------------------------------------------
+Version: 0.5.1
+Date: 2026-12-02
+  Changes:
+    - Klingon names now show the name in the player's own language in brackets instead of English,
+      e.g. "pu'HIch (Phaserová pistole typ II)" for Czech players.
+---------------------------------------------------------------------------------------------------
+Version: 0.5.0
+Date: 2026-12-01
+  Locale:
+    - All 50 languages supported by Factorio 2.0 are now included (added Basque, Persian, Filipino, Frisian, Irish,
+      Icelandic, Kazakh and Albanian).
+    - Star Trek terms checked against the Memory Alpha language editions and fixed where fans use a different word:
+      Czech "phaser" (Phaser typ I/II/III, omráčení), Dutch "faser", Brazilian Portuguese "fêiser" and
+      "torpedo fotônico", Spanish "torpedo de fotón", German "Phaser Typ 1/2/3" and "Phaserüberladung",
+      Japanese 麻痺 / 気化 and フェイザー・タレット, Chinese 相位枪 / 相位炮, Finnish "faaseri".
+---------------------------------------------------------------------------------------------------
+Version: 0.4.0
+Date: 2026-12-01
+  Locale:
+    - 40 new translations (all languages Factorio 2.0 supports except Czech and English, which were already included,
+      plus Basque, Persian, Frisian, Irish, Icelandic, Kazakh and Albanian, which are not translated yet).
+      Translations are AI-made and unverified; corrections are welcome.
+  Changes:
+    - Klingon names now use real entries of the Klingon Pocket Dictionary (pu', pu'HIch, pu'beH, pu'DaH, peng, ...).
+      "Experimental Klingon" now means the author's own compounds built from those words. Credit: Klingonska Akademien
+      (CC BY-SA 3.0).
+---------------------------------------------------------------------------------------------------
+Version: 0.3.0
+Date: 2026-12-01
+  Features:
+    - Optional Klingon names (startup setting "Klingon names"): uses only words the author is sure of.
+    - Startup setting "Experimental Klingon": the author's best guesses at Klingon words, unverified and for fun.
+  Locale:
+    - New translations: German, French, Spanish, Russian, Chinese (Simplified), Polish, Brazilian Portuguese,
+      Japanese, Korean and Italian. Czech and English were already included.
+---------------------------------------------------------------------------------------------------
+Version: 0.2.2
+Date: 2026-12-01
+  Bugfixes:
+    - Fixed "Unknown key" in the technology tree: technology names ending in a number are treated as levels by
+      Factorio. The technologies are now fazery-phasers, fazery-compression-phasers and fazery-photon-weapons.
+      Existing saves have to research them again (recipes stay locked until then).
+---------------------------------------------------------------------------------------------------
+Version: 0.2.1
+Date: 2026-12-01
+  Locale:
+    - Added the missing ammo category names (shown in weapon and ammo tooltips) and descriptions for weapons.
+    - Added descriptions for all mod settings (English and Czech).
+  Info:
+    - Author, contact and MIT license added; mod prepared for the mod portal.
+---------------------------------------------------------------------------------------------------
+Version: 0.2.0
+Date: 2026-11-30
+  Bugfixes:
+    - Hand phasers now actually deal damage (script-created beams had no shooter to trigger their damage).
+  Balancing:
+    - Much higher default damage: Type-1 40, Type-2 80, Type-3 200, torpedo 2000, grenade 600, tower 250 per shot.
+    - Damage settings are now exactly the damage per shot (tower no longer doubled by the vanilla damage modifier).
+    - Hand phasers and the tower benefit from the energy weapon (laser) damage research.
+  Features:
+    - Stun mode slows the target (duration and damage multiplier in settings), disintegrate mode deals splash
+      damage and vaporises the target with an effect.
+    - New settings: tower cooldown, stun / disintegrate multipliers, stun duration, disintegrate splash radius.
+  Graphics:
+    - Phaser tower with its own 3D-rendered sprites: 64 directions, raising animation, ship-style phaser array
+      that glows only when powered, ground shadows, remnants; item icon rendered from the same model.
+    - Custom phaser beams per mode (stun thin and pale, disintegrate thick), muzzle and impact flares.
+    - Photon torpedo projectile, photon torpedo and overload explosions, stun sparks, disintegration effect.
+    - 256 px technology icons.
+  Sounds:
+    - Per-mode phaser sounds, tower beam, photon explosion, overload blast, mode switch chirp.
+---------------------------------------------------------------------------------------------------
+Version: 0.1.2
+Date: 2026-11-30
+  Graphics:
+    - More detailed icons: contact shadows, brushed metal, knurled rubber grips, chipped paint, rivets, vents, cables, LEDs.
+---------------------------------------------------------------------------------------------------
+Version: 0.1.1
+Date: 2026-11-30
+  Bugfixes:
+    - Phasers can now be selected without cells: every phaser slot is charged from the armor grid, not only the selected one.
+    - Hidden grid charges are removed when the armor is taken off.
+  Graphics:
+    - New Factorio-style icons (volumetric metal shading, grime, outline, diagonal weapons).
+    - Photon torpedo glow changed to canon red-orange.
+---------------------------------------------------------------------------------------------------
+Version: 0.1.0
+Date: 2026-11-30
+  Features:
+    - Type-1 hand phaser, Type-2 phaser pistol, Type-3 compression phaser rifle (modes: stun / heat / disintegrate, Alt+R).
+    - Photon torpedo launcher with splash damage, phaser overload grenade, electrically powered phaser tower.
+    - Phaser cells and optional ammo drawn from the armor's equipment grid batteries.
+    - Three-step research chain; with Space Exploration unlocked by Space science pack.
+    - Startup settings for damage, range, cooldown, costs, beam style (TOS / TNG / Voyager).
+    - Czech and English localisation.
