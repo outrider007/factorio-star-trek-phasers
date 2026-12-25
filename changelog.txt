@@ -1,4 +1,14 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.6.0
+Date: 2026-12-25
+  Major Features:
+    - First public release. The mod is now called "star-trek-phasers" (mod portal and GitHub:
+      outrider007/factorio-star-trek-phasers).
+  Changes:
+    - English README with a separate Czech version (README.cs.md); mod portal page in English and Czech.
+  Info:
+    - Saves made with the pre-release "fazery" mod are not carried over; the old mod has to be removed.
+---------------------------------------------------------------------------------------------------
 Version: 0.5.1
 Date: 2026-12-02
   Changes:

@@ -36,7 +36,7 @@ def main():
         print(res.stderr); sys.exit(1)
     bad = 0
     for e in sorted(json.loads(res.stdout), key=lambda e: e["id"]):
-        path = os.path.join(ROOT, e["file"].replace("__fazery__/", ""))
+        path = os.path.join(ROOT, e["file"].replace("__star-trek-phasers__/", ""))
         if not os.path.exists(path):
             print("MISSING", e["id"], path); bad += 1; continue
         if "sound" in e:

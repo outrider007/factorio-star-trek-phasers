@@ -42,8 +42,8 @@ local function scan(t, seen)
   if type(t) ~= "table" or seen[t] then return end
   seen[t] = true
   for k, v in pairs(t) do
-    if (k == "filename" or k == "icon") and type(v) == "string" and v:find("^__fazery__/") then
-      local path = v:gsub("^__fazery__/", "")
+    if (k == "filename" or k == "icon") and type(v) == "string" and v:find("^__star%-trek%-phasers__/") then
+      local path = v:gsub("^__star%-trek%-phasers__/", "")
       local f = io.open(path, "rb")
       if f then f:close() else missing[path] = true end
     elseif type(v) == "table" then scan(v, seen) end

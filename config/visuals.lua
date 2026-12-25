@@ -2,8 +2,8 @@
 -- Sprite sheets: frames are laid out left-to-right, `line_length` frames per row.
 -- `scale = 0.5` means the PNG is high resolution (64 px per tile).
 -- All sheets are produced by tools/gen_icons.py, tools/gen_fx.py and tools/gen_tower.py.
-local G = "__fazery__/graphics/"
-local S = "__fazery__/sound/"
+local G = "__star-trek-phasers__/graphics/"
+local S = "__star-trek-phasers__/sound/"
 
 return {
   beam_colors = { -- per style setting (beams, impacts and disintegration are tinted with this)

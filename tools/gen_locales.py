@@ -85,8 +85,8 @@ def build(lang, t):
         for k, v in items:
             L.append(f"{k}={v}")
         L.append("")
-    sec("mod-name", [("fazery", t["title"])])
-    sec("mod-description", [("fazery", t["desc"])])
+    sec("mod-name", [("star-trek-phasers", t["title"])])
+    sec("mod-description", [("star-trek-phasers", t["desc"])])
     names, descs = [], []
     for sid in setting_ids():
         if sid in SETTING_TOP:

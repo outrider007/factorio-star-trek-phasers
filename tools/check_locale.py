@@ -51,7 +51,7 @@ def protos():
 
 def main():
     items, settings = protos()
-    need = {"mod-name": ["fazery"], "mod-description": ["fazery"], "controls": ["fazery-cycle-mode"]}
+    need = {"mod-name": ["star-trek-phasers"], "mod-description": ["star-trek-phasers"], "controls": ["fazery-cycle-mode"]}
     section_of = {"ammo": "item-name", "gun": "item-name", "capsule": "item-name", "item": "item-name",
                   "technology": "technology-name", "ammo-category": "ammo-category-name", "electric-turret": "entity-name", "corpse": "entity-name"}
     for typ, name, hidden in items:

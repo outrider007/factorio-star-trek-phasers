@@ -1,5 +1,7 @@
 # Star Trek Phasers
 
+*🇨🇿 Česká verze je níže / Czech version below.*
+
 Set phasers to **stun**, **kill** or **disintegrate**! Hand phasers (Type-1, 2, 3), a photon torpedo launcher,
 a phaser overload grenade and a phaser tower for Factorio 2.0. Made for fun rather than tight balance,
 and designed to fit **Space Exploration** and **Krastorio 2** (both optional).
@@ -43,7 +45,7 @@ Fully deterministic, all state is in `storage`, safe for servers.
 ## Languages
 All **50 languages** of Factorio 2.0. Star Trek terms follow the Memory Alpha language editions where they exist.
 Translations were not done by professional translators – corrections are very welcome
-(see the source repository).
+(see the [source repository](https://github.com/outrider007/factorio-star-trek-phasers)).
 
 ### Klingon (optional, just for fun)
 Two startup settings switch item, technology and mode names to **tlhIngan Hol**, with the name in your own language
@@ -63,5 +65,65 @@ All art and sounds are original and generated procedurally. Every sprite, icon a
 - Space Exploration 0.7.x, Krastorio 2 2.0.x – optional, supported
 
 ---
+
+# 🇨🇿 Česky – Star Trek Phasery
+
+Nastav phaser na **omráčení**, **zabití** nebo **dezintegraci**! Ruční phasery, odpalovač fotonových torpéd,
+phaserový přetížený granát a phaserová věž pro Factorio 2.0. Pro zábavu, ne pro přesný balanc, navrženo
+ke **Space Exploration** a **Krastoriu 2** (obojí volitelné).
+
+## Zbraně
+| Předmět | Poznámka |
+|---|---|
+| **Ruční phaser typ I** | malý a šikovný, omráčení / zabití |
+| **Phaserová pistole typ II** | omráčení / zabití / dezintegrace |
+| **Kompresní phaserová puška typ III** | velký dosah, vysoké poškození, všechny režimy |
+| **Odpalovač fotonových torpéd** + torpéda | velký plošný zásah |
+| **Phaserový přetížený granát** | záměrně přetížený phaser na hození |
+| **Phaserová věž** | elektrická, bez munice, vlastní 3D sprite |
+
+Drž phaser a stiskni **Alt+R** pro přepnutí režimu, aktuální režim se zobrazí na obrazovce.
+
+## Režimy
+- **Omráčení** – malé poškození, cíl zpomalí.
+- **Žár / zabití** – plné poškození.
+- **Dezintegrace** – vysoké poškození s malým plošným zásahem, cíl se vypaří.
+
+## Munice – bez dalšího vybavení
+- **Phaserový článek** – vyrobitelný spotřební předmět.
+- **Energie z gridu zbroje** – s prázdným slotem munice si phaser bere energii z baterií v gridu zbroje.
+  Funguje s vanilla zbrojí i s obleky z Krastoria 2 a Space Exploration.
+
+## Výzkum
+`Phasery` → `Kompresní phasery` → `Fotonová torpéda a phaserová pole`.
+Se **Space Exploration** stojí celý řetězec jen **Space science pack**, takže phasery máš hned po dosažení
+orbity Nauvisu. Bez SE se používají vanilla vědecké balíčky.
+
+## Nastavení
+Vše je v nastavení modu: poškození, dosah a rychlost střelby každé zbraně, poloměry výbuchů, parametry a spotřeba
+věže, kapacita článku, spotřeba energie z gridu, násobitele omráčení a dezintegrace, ceny výzkumu a receptů
+a styl paprsku (**TOS** modrý, **TNG** oranžový, **Voyager** červenooranžový – výchozí).
+Výzkum poškození energetických zbraní posiluje i phasery.
+
+## Multiplayer
+Plně deterministické, celý stav je ve `storage`, funguje na serveru.
+
+## Jazyky
+Všech **50 jazyků** Factoria 2.0. Termíny ze Star Treku podle jazykových verzí Memory Alpha.
+Překlady nedělali profesionální překladatelé – opravy jsou vítané.
+
+### Klingonština (volitelně, pro zábavu)
+Dva přepínače v nastavení přepnou názvy předmětů, technologií a režimů do **tlhIngan Hol** s názvem ve tvém
+jazyce v závorce, např. `pu'HIch (Phaserová pistole typ II)`.
+- *Klingonské názvy* – skutečná slovníková slova.
+- *Experimentální klingonština* – autorovy vlastní, neověřené složeniny.
+
+## Vlastní grafika a zvuky
+Veškerá grafika a zvuky jsou původní a generované procedurálně. Cesty ke všem spritům, ikonám a zvukům jsou
+v `config/visuals.lua`, takže je snadno vyměníš za vlastní.
+
+---
 *Star Trek is a trademark of its owner. This is an unofficial fan mod with original art and sounds.*
 *License: MIT.*
+
+*Star Trek je ochranná známka svého vlastníka. Neoficiální fanouškovský mod s původní grafikou a zvuky. Licence MIT.*

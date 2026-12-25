@@ -1,10 +1,10 @@
 #!/usr/bin/env bash
-# Copies the mod from this (private, full) repo into the public repo outrider007/fazery without private files.
+# Copies the mod from this (private, full) repo into the public repo outrider007/factorio-star-trek-phasers without private files.
 # Usage: tools/export_public.sh "commit message"
 set -euo pipefail
 SRC="$(cd "$(dirname "$0")/.." && pwd)"
-DST="${FAZERY_PUBLIC_DIR:-$SRC/../fazery-public}"
-REMOTE="https://github.com/outrider007/fazery.git"
+DST="${FAZERY_PUBLIC_DIR:-$SRC/../factorio-star-trek-phasers-public}"
+REMOTE="https://github.com/outrider007/factorio-star-trek-phasers.git"
 MSG="${1:-Release $(python3 -c "import json;print(json.load(open('$SRC/info.json'))['version'])")}"
 # Private files: never published.
 EXCLUDES=(--exclude=./.git --exclude=./dist --exclude=__pycache__ --exclude=./.claude

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Builds ../dist/fazery_<version>.zip with the folder layout Factorio / the mod portal expects."""
+"""Builds dist/<name>_<version>.zip with the folder layout Factorio / the mod portal expects."""
 import json, os, zipfile
 root = os.path.abspath(os.path.join(os.path.dirname(__file__), ".."))
 info = json.load(open(os.path.join(root, "info.json")))

@@ -1,10 +1,10 @@
 {
-  "name": "fazery",
-  "version": "0.5.1",
+  "name": "star-trek-phasers",
+  "version": "0.6.0",
   "title": "Star Trek Phasers",
   "author": "outrider007",
   "contact": "outrider007@protonmail.com",
-  "homepage": "https://github.com/outrider007/fazery",
+  "homepage": "https://github.com/outrider007/factorio-star-trek-phasers",
   "factorio_version": "2.0",
   "description": "Star Trek phasers (stun / heat / disintegrate), photon torpedo launcher, phaser overload grenade and a phaser tower. Balanced for fun, made for Krastorio 2 and Space Exploration.",
   "dependencies": [
