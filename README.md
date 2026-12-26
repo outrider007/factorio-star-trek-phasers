@@ -1,6 +1,6 @@
 # Star Trek Phasers – Factorio 2.0 mod
 
-**🇨🇿 [Česká verze](README.cs.md)** · [Mod portal](https://mods.factorio.com/mod/star-trek-phasers)
+**🇨🇿 [Česká verze](README.cs.md)** · [Mod portal](https://mods.factorio.com/mod/star-trek-phasers) · [FAQ](portal/FAQ.md)
 
 Set phasers to **stun**, **kill** or **disintegrate**! Hand phasers, a photon torpedo launcher, a phaser overload
 grenade and a phaser tower for Factorio 2.0. Made for fun rather than tight balance and designed to fit

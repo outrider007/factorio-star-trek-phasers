@@ -1,6 +1,6 @@
 # Star Trek Phasery – mod pro Factorio 2.0
 
-**🇬🇧 [English version](README.md)** · [Mod portál](https://mods.factorio.com/mod/star-trek-phasers)
+**🇬🇧 [English version](README.md)** · [Mod portál](https://mods.factorio.com/mod/star-trek-phasers) · [Časté dotazy](portal/FAQ.md#-česky)
 
 Nastav phaser na **omráčení**, **zabití** nebo **dezintegraci**! Ruční phasery, odpalovač fotonových torpéd,
 phaserový přetížený granát a phaserová věž pro Factorio 2.0. Dělané pro zábavu, ne pro přesný balanc,
