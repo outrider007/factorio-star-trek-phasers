@@ -3,7 +3,7 @@ Put a phaser cell in its ammo slot or wear armor with batteries in the equipment
 select a gun without ammo; the mod fills the slot with "grid charge" automatically while the batteries have energy.
 
 ### How do I switch modes?
-Hold a phaser and press **Alt+R** (rebindable in Settings → Controls → Mods).
+Hold a phaser and press **Alt+V** (rebindable in Settings → Controls → Mods).
 
 ### The phasers are too strong / too weak.
 Every damage, range, cooldown and cost value is a startup setting. The mod is tuned for fun by default.
@@ -31,7 +31,7 @@ Dej do slotu munice phaserový článek nebo si obleč zbroj s bateriemi v gridu
 munice; mod slot automaticky plní „náplní z gridu“, dokud mají baterie energii.
 
 ### Jak přepnu režim?
-Drž phaser a stiskni **Alt+R** (dá se změnit v Nastavení → Ovládání → Mody).
+Drž phaser a stiskni **Alt+V** (dá se změnit v Nastavení → Ovládání → Mody).
 
 ### Phasery jsou moc silné / slabé.
 Poškození, dosah, rychlost střelby i ceny jsou v nastavení modu. Výchozí hodnoty jsou laděné pro zábavu.

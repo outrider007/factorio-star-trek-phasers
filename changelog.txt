@@ -1,4 +1,18 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.6.1
+Date: 2026-12-26
+  Changes:
+    - The default key for switching the phaser mode is now Alt+V (Alt+R is the red wire shortcut in the base game).
+    - Phaser cells in the inventory are now loaded before armor grid energy is used.
+    - PvP: hand phasers now also hit solid enemy player buildings such as walls, chests and machines.
+  Bugfixes:
+    - Phaser shots no longer miss nests and other large enemies when aimed at their edge; the same applies to
+      the disintegrate splash.
+    - Fixed a possible crash when another mod removes the shooter while a disintegrate shot deals its damage.
+    - Armor grid charges can no longer be taken out of the ammo slot and collected; their energy returns to the
+      batteries.
+    - The recipe cost multiplier no longer compounds from one phaser type to the next.
+---------------------------------------------------------------------------------------------------
 Version: 0.6.0
 Date: 2026-12-25
   Major Features:

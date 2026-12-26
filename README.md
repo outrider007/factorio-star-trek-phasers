@@ -16,7 +16,7 @@ grenade and a phaser tower for Factorio 2.0. Made for fun rather than tight bala
 | Phaser overload grenade | a deliberately overloaded phaser, thrown |
 | Phaser tower | electric, no ammo, custom 3D-rendered sprite |
 
-Hold a phaser and press **Alt+R** to cycle the mode; the current mode is shown on screen.
+Hold a phaser and press **Alt+V** to cycle the mode; the current mode is shown on screen.
 
 ## Modes
 - **Stun** – low damage, slows the target.
@@ -25,7 +25,7 @@ Hold a phaser and press **Alt+R** to cycle the mode; the current mode is shown o
 
 ## Ammo – no extra equipment needed
 - **Phaser cell** – craftable consumable (shots per cell in settings).
-- **Armor grid energy** – if the ammo slot is empty, a charge is drawn from the battery equipment in your armor's
+- **Armor grid energy** – if you have no phaser cells, a charge is drawn from the battery equipment in your armor's
   grid. Works with any armor with a grid (vanilla, Krastorio 2, Space Exploration suits).
 
 ## Research

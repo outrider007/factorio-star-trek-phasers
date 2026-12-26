@@ -16,7 +16,7 @@ a navržené tak, aby sedělo ke **Space Exploration** a **Krastoriu 2** (obojí
 | Phaserový přetížený granát | záměrně přetížený phaser na hození |
 | Phaserová věž | elektrická, bez munice, vlastní 3D renderovaný sprite |
 
-Drž phaser a stiskni **Alt+R** pro přepnutí režimu; aktuální režim se zobrazí na obrazovce.
+Drž phaser a stiskni **Alt+V** pro přepnutí režimu; aktuální režim se zobrazí na obrazovce.
 
 ## Režimy
 - **Omráčení** – malé poškození, zpomalí cíl.
@@ -25,7 +25,7 @@ Drž phaser a stiskni **Alt+R** pro přepnutí režimu; aktuální režim se zob
 
 ## Munice – bez dalšího vybavení
 - **Phaserový článek** – vyrobitelný spotřební předmět (počet výstřelů v nastavení).
-- **Energie z gridu zbroje** – je-li slot munice prázdný, odebere se náplň z baterií v gridu zbroje. Funguje
+- **Energie z gridu zbroje** – když nemáš phaserové články, odebere se náplň z baterií v gridu zbroje. Funguje
   s každou zbrojí s gridem (vanilla, Krastorio 2, obleky ze Space Exploration).
 
 ## Výzkum

@@ -16,7 +16,7 @@ and designed to fit **Space Exploration** and **Krastorio 2** (both optional).
 | **Phaser overload grenade** | a deliberately overloaded phaser, thrown |
 | **Phaser tower** | electric, no ammo, custom 3D-rendered sprite |
 
-Hold a phaser and press **Alt+R** to switch the mode. The current mode is shown on screen.
+Hold a phaser and press **Alt+V** to switch the mode. The current mode is shown on screen.
 
 ## Modes
 - **Stun** – low damage, the target is slowed down.
@@ -25,7 +25,7 @@ Hold a phaser and press **Alt+R** to switch the mode. The current mode is shown 
 
 ## Ammo – no extra equipment needed
 - **Phaser cell** – a craftable consumable.
-- **Armor grid energy** – with an empty ammo slot the phaser draws energy from the batteries in your armor's
+- **Armor grid energy** – with no phaser cells left the phaser draws energy from the batteries in your armor's
   equipment grid. Works with vanilla, Krastorio 2 and Space Exploration suits.
 
 ## Research
@@ -82,7 +82,7 @@ ke **Space Exploration** a **Krastoriu 2** (obojí volitelné).
 | **Phaserový přetížený granát** | záměrně přetížený phaser na hození |
 | **Phaserová věž** | elektrická, bez munice, vlastní 3D sprite |
 
-Drž phaser a stiskni **Alt+R** pro přepnutí režimu, aktuální režim se zobrazí na obrazovce.
+Drž phaser a stiskni **Alt+V** pro přepnutí režimu, aktuální režim se zobrazí na obrazovce.
 
 ## Režimy
 - **Omráčení** – malé poškození, cíl zpomalí.
@@ -91,7 +91,7 @@ Drž phaser a stiskni **Alt+R** pro přepnutí režimu, aktuální režim se zob
 
 ## Munice – bez dalšího vybavení
 - **Phaserový článek** – vyrobitelný spotřební předmět.
-- **Energie z gridu zbroje** – s prázdným slotem munice si phaser bere energii z baterií v gridu zbroje.
+- **Energie z gridu zbroje** – když nemáš phaserové články, bere si phaser energii z baterií v gridu zbroje.
   Funguje s vanilla zbrojí i s obleky z Krastoria 2 a Space Exploration.
 
 ## Výzkum

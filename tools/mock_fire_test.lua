@@ -11,27 +11,35 @@ prototypes = { item = setmetatable({}, { __index = function(_, k) return { local
 local modes = dofile("scripts/modes.lua")
 
 local created, sounds = {}, {}
-local player_force = { name = "player", is_enemy = function(f) return f.name == "enemy" end,
+local HOSTILE = { enemy = true, rivals = true }
+local player_force = { name = "player", players = { {} }, is_enemy = function(f) return HOSTILE[f.name] or false end,
   get_ammo_damage_modifier = function() return 0.5 end }
-local enemy_force = { name = "enemy" }
+local enemy_force = { name = "enemy", players = {} }
+local rival_force = { name = "rivals", players = { {} } } -- PvP: another player's force
+game = { forces = { player_force, enemy_force, rival_force, { name = "neutral", players = {} } } }
 local enemies = {}
 local surface = {
   create_entity = function(t) created[#created + 1] = t; return t end,
   play_sound = function(t) sounds[#sounds + 1] = t.path end,
   find_entities_filtered = function(f)
-    local out = {}
+    assert(f.area and not f.radius, "only area searches match collision boxes")
+    local out, forces = {}, {}
+    for _, n in pairs(f.force) do forces[n] = true end
+    local a, b = f.area[1], f.area[2]
     for _, e in ipairs(enemies) do
-      if e.valid then
-        local px, py = f.position.x or f.position[1], f.position.y or f.position[2]
-        local dx, dy = e.position.x - px, e.position.y - py
-        if dx * dx + dy * dy <= f.radius ^ 2 then out[#out + 1] = e end
+      if e.valid and forces[e.force.name] then
+        local lt, rb = e.bounding_box.left_top, e.bounding_box.right_bottom
+        if lt.x <= b[1] and rb.x >= a[1] and lt.y <= b[2] and rb.y >= a[2] then out[#out + 1] = e end
       end
     end
     return out
   end,
 }
-local function enemy(x, y, hp, typ)
-  local e = { valid = true, position = { x = x, y = y }, force = enemy_force, is_entity_with_health = true,
+local function enemy(x, y, hp, typ, half, force)
+  half = half or 0.2
+  local e = { valid = true, position = { x = x, y = y }, force = force or enemy_force, is_entity_with_health = true,
+              is_military_target = true, prototype = { collision_mask = { layers = { player = true } } },
+              bounding_box = { left_top = { x = x - half, y = y - half }, right_bottom = { x = x + half, y = y + half } },
               health = hp, type = typ or "unit", name = "biter", taken = 0 }
   function e.damage(a) e.taken = e.taken + a; e.health = e.health - a; if e.health <= 0 then e.valid = false end end
   enemies[#enemies + 1] = e
@@ -76,4 +84,44 @@ check(d2.taken == 150, "disintegrate: neighbour takes 50% splash")
 local names = {}
 for _, c in ipairs(created) do names[c.name] = true end
 check(names["fazery-disintegrate-effect"], "disintegrate: vaporise effect spawned")
+
+-- nest: the aim line crosses its edge, 2 tiles from the centre
+local function clear() for _, e in ipairs(enemies) do e.valid = false end end
+clear()
+local nest = enemy(10, 2, 10000, "unit-spawner", 2.4)
+fire({ x = 15, y = 0 })
+check(nest.taken == 300, "nest is hit at its edge")
+clear()
+local d3, nest2 = enemy(8, 0, 10000), enemy(8, 3, 10000, "unit-spawner", 2)
+fire({ x = 15, y = 0 })
+check(d3.taken == 300 and nest2.taken == 150, "disintegrate splash reaches the edge of a nest")
+
+-- PvP: walls stop the beam, belts do not; non-military things of the biter force are ignored
+clear()
+local function building(x, solid, force)
+  local e = enemy(x, 0, 10000, "wall", 0.4, force)
+  e.is_military_target = false
+  e.prototype.collision_mask.layers.player = solid or nil
+  return e
+end
+local helper, belt, wall = building(3, true, enemy_force), building(5, false, rival_force), building(8, true, rival_force)
+local turret = enemy(12, 0, 10000, "ammo-turret", 0.7, rival_force)
+fire({ x = 15, y = 0 })
+check(wall.taken == 300 and turret.taken == 0, "PvP: wall in front of a turret is hit")
+check(belt.taken == 0 and helper.taken == 0, "belts and non-military biter-force entities do not stop the beam")
+
+-- another mod removes the shooter while the damage is dealt: no access to the invalid source
+clear()
+local victim, neighbour = enemy(6, 0, 10000), enemy(6, 1, 10000)
+local real_damage, cause = victim.damage, "unset"
+function victim.damage(a, ...)
+  char.valid = false
+  for _, k in ipairs({ "force", "surface", "position", "player" }) do char[k] = nil end
+  setmetatable(char, { __index = function(_, k) error("LuaEntity API call when LuaEntity was invalid: " .. k) end })
+  return real_damage(a, ...)
+end
+local neighbour_damage = neighbour.damage
+function neighbour.damage(a, _, _, by) cause = by; neighbour_damage(a) end
+fire({ x = 15, y = 0 })
+check(victim.taken == 300 and neighbour.taken == 150 and cause == nil, "shooter removed mid-shot: no crash, splash without a source")
 print("ALL PASSED")

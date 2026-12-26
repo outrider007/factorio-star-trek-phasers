@@ -76,32 +76,72 @@ local BEAM = { stun = "fazery-beam-stun", kill = "fazery-beam-kill", disintegrat
 local STICKY = { unit = true, character = true, car = true, ["spider-vehicle"] = true }
 local SOURCE_OFFSET = { 0, -1.0 } -- roughly the character's hand height
 
+local AIM_HALF = 0.6 -- half-width of the beam's hit box, so slightly inaccurate aim still hits
+
 local function is_target(source, e)
   return e and e.valid and e ~= source and e.is_entity_with_health and e.health and e.health > 0
     and source.force.is_enemy(e.force)
+end
+
+--- Enemy forces of `force`: list for the search filter, and a set of those that belong to players (PvP).
+local function enemy_forces(force)
+  local list, pvp = {}, {}
+  for _, f in pairs(game.forces) do
+    if force.is_enemy(f) then
+      list[#list + 1] = f.name
+      if #f.players > 0 then pvp[f.name] = true end
+    end
+  end
+  return list, pvp
+end
+
+--- Can the beam hit `e` without it being under the cursor? Military targets always; other player's buildings
+--- only if they are solid (walls, chests, machines - not belts or rails lying on the ground).
+local function blocks_beam(e, pvp)
+  if e.is_military_target then return true end
+  return pvp[e.force.name] and e.prototype.collision_mask.layers["player"] or false
+end
+
+--- Enemies whose collision box touches the square around (x, y). An `area` search matches collision boxes;
+--- `position` + `radius` would only match centres and miss the edges of nests and other big entities.
+local function enemies_near(source, x, y, half, forces, pvp)
+  local out = {}
+  if #forces == 0 then return out end -- an empty filter must not turn into "any force"
+  for _, e in pairs(source.surface.find_entities_filtered{
+    area = { { x - half, y - half }, { x + half, y + half } }, force = forces }) do
+    if is_target(source, e) and blocks_beam(e, pvp) then out[#out + 1] = e end
+  end
+  return out
+end
+
+--- Distance from a point to the edge of the entity's collision box (0 inside).
+local function box_distance(e, x, y)
+  local b = e.bounding_box
+  local dx = math.max(b.left_top.x - x, 0, x - b.right_bottom.x)
+  local dy = math.max(b.left_top.y - y, 0, y - b.right_bottom.y)
+  return math.sqrt(dx * dx + dy * dy)
 end
 
 --- Event target if it is a valid enemy in range, otherwise the first enemy along the aim line.
 local function find_target(source, event, range)
   local s = source.position
   local t = event.target_entity
-  if is_target(source, t) then
-    local dx, dy = t.position.x - s.x, t.position.y - s.y
-    if dx * dx + dy * dy <= (range + 2) ^ 2 then return t end
-  end
+  if is_target(source, t) and box_distance(t, s.x, s.y) <= range + 1 then return t end
   local tp = event.target_position
   if not tp then return nil end
   local dx, dy = tp.x - s.x, tp.y - s.y
   local len = math.sqrt(dx * dx + dy * dy)
   if len < 0.01 then return nil end
   dx, dy = dx / len, dy / len
-  local surface = source.surface
+  local forces, pvp = enemy_forces(source.force)
   for d = 0.5, range, 0.5 do
-    local found = surface.find_entities_filtered{
-      position = { s.x + dx * d, s.y + dy * d }, radius = 0.8, is_military_target = true }
-    for _, e in pairs(found) do
-      if is_target(source, e) then return e end
+    local x, y = s.x + dx * d, s.y + dy * d
+    local best, best_dist
+    for _, e in ipairs(enemies_near(source, x, y, AIM_HALF, forces, pvp)) do
+      local dist = box_distance(e, x, y)
+      if not best or dist < best_dist then best, best_dist = e, dist end
     end
+    if best then return best end
   end
   return nil
 end
@@ -121,14 +161,24 @@ local function hit(source, target, amount, mode)
   if mode == "stun" and STICKY[target.type] then
     surface.create_entity{ name = "fazery-stun-sticker", position = pos, target = target, force = force }
   end
-  target.damage(amount, force, "laser", source, source)
-  if mode == "disintegrate" then
-    local r = cfg("disintegrate-splash-radius")
-    if r > 0 then
-      for _, e in pairs(surface.find_entities_filtered{ position = pos, radius = r, is_military_target = true }) do
-        if e ~= target and is_target(source, e) then e.damage(amount * 0.5, force, "laser", source, source) end
-      end
+  -- Neighbours are collected before any damage: damage runs other mods' event handlers at once, and those may
+  -- remove the shooter or any other entity.
+  local splash = {}
+  local r = mode == "disintegrate" and cfg("disintegrate-splash-radius") or 0
+  if r > 0 then
+    local forces, pvp = enemy_forces(force)
+    for _, e in ipairs(enemies_near(source, pos.x, pos.y, r, forces, pvp)) do
+      if e ~= target and box_distance(e, pos.x, pos.y) <= r then splash[#splash + 1] = e end
     end
+  end
+  local function damage(e, value)
+    if not e.valid then return end
+    local by = source.valid and source or nil
+    e.damage(value, force, "laser", by, by)
+  end
+  damage(target, amount)
+  for _, e in ipairs(splash) do damage(e, amount * 0.5) end
+  if mode == "disintegrate" then
     if not target.valid then -- vaporised
       surface.create_entity{ name = "fazery-disintegrate-effect", position = pos }
     else
