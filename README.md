@@ -1,9 +1,9 @@
-# Star Trek Phasers – Factorio 2.0 mod
+# Star Trek Phasers – Factorio 2.0 / 2.1 mod
 
 **🇨🇿 [Česká verze](README.cs.md)** · [Mod portal](https://mods.factorio.com/mod/star-trek-phasers) · [FAQ](portal/FAQ.md)
 
 Set phasers to **stun**, **kill** or **disintegrate**! Hand phasers, a photon torpedo launcher, a phaser overload
-grenade and a phaser tower for Factorio 2.0. Made for fun rather than tight balance and designed to fit
+grenade and a phaser tower for Factorio 2.0 and 2.1. Made for fun rather than tight balance and designed to fit
 **Space Exploration** and **Krastorio 2** (both optional).
 
 ## Weapons
@@ -43,7 +43,7 @@ Damage values are per shot. Energy weapon (laser) damage research also boosts ph
 Deterministic: state in `storage`, everything via events, no client-only code. Safe for servers.
 
 ## Languages
-All 50 languages supported by Factorio 2.0. Star Trek terms follow the Memory Alpha language editions where they exist
+All 50 languages supported by Factorio. Star Trek terms follow the Memory Alpha language editions where they exist
 (e.g. Czech "phaser", Dutch "faser", Brazilian Portuguese "fêiser", Japanese フェイザー); see `tools/locale_terms.py`.
 Translations were made without a professional translator, so especially the rarer languages may contain mistakes.
 Corrections are welcome: edit `tools/locale_data_*.py` or `tools/locale_terms.py` and run
@@ -73,12 +73,14 @@ lua5.4 tools/mock_data_stage.lua se       # data stage smoke test (with SE compa
 lua5.4 tools/mock_fire_test.lua           # weapon logic test
 python3 tools/check_sprites.py            # sprite sheet sizes
 python3 tools/check_locale.py             # all 50 locales complete
-python3 tools/build.py                    # -> dist/star-trek-phasers_<version>.zip
+tools/real_test.sh                        # fires every weapon in the real Factorio 2.0 and 2.1 headless servers
+python3 tools/build.py                    # -> dist/: 0.6.x for Factorio 2.0 and 0.7.x for Factorio 2.1
 ```
 Internal prototype names use the prefix `fazery-` (Czech for "phasers").
 
 ## Compatibility
-Factorio 2.0. Space Exploration 0.7.x and Krastorio 2 2.0.x are optional dependencies.
+Factorio 2.0 (mod versions 0.6.x) and Factorio 2.1 (mod versions 0.7.x), built from the same source; the game offers the
+right one by itself. Space Exploration 0.7.x and Krastorio 2 2.0.x / 2.1.x are optional dependencies.
 
 ## Star Trek canon notes
 Phaser modes and appearance follow TNG/Voyager; the torpedo launcher is a ground-based stylisation of a ship weapon.

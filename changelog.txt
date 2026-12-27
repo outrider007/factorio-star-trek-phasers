@@ -1,4 +1,11 @@
 ---------------------------------------------------------------------------------------------------
+Version: 0.7.1
+Date: 2026-12-27
+  Info:
+    - First version for Factorio 2.1. It has the same content as 0.6.1, which stays available for Factorio 2.0.
+  Bugfixes:
+    - Fixed a crash on startup with Space Exploration in Factorio 2.1 (science packs are ordinary items there).
+---------------------------------------------------------------------------------------------------
 Version: 0.6.1
 Date: 2026-12-26
   Changes:

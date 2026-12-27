@@ -1,9 +1,9 @@
-# Star Trek Phasery – mod pro Factorio 2.0
+# Star Trek Phasery – mod pro Factorio 2.0 / 2.1
 
 **🇬🇧 [English version](README.md)** · [Mod portál](https://mods.factorio.com/mod/star-trek-phasers) · [Časté dotazy](portal/FAQ.md#-česky)
 
 Nastav phaser na **omráčení**, **zabití** nebo **dezintegraci**! Ruční phasery, odpalovač fotonových torpéd,
-phaserový přetížený granát a phaserová věž pro Factorio 2.0. Dělané pro zábavu, ne pro přesný balanc,
+phaserový přetížený granát a phaserová věž pro Factorio 2.0 a 2.1. Dělané pro zábavu, ne pro přesný balanc,
 a navržené tak, aby sedělo ke **Space Exploration** a **Krastoriu 2** (obojí volitelné).
 
 ## Zbraně
@@ -44,7 +44,7 @@ i phasery.
 Deterministický: stav v `storage`, vše přes eventy, žádný kód jen pro klienta. Funguje na serveru.
 
 ## Jazyky
-Všech 50 jazyků, které Factorio 2.0 podporuje. Termíny ze Star Treku odpovídají jazykovým verzím Memory Alpha, kde
+Všech 50 jazyků, které Factorio podporuje. Termíny ze Star Treku odpovídají jazykovým verzím Memory Alpha, kde
 existují (např. česky „phaser“, nizozemsky „faser“, brazilsky „fêiser“, japonsky フェイザー); viz `tools/locale_terms.py`.
 Překlady vznikly bez profesionálního překladatele, zvlášť u vzácnějších jazyků mohou obsahovat chyby.
 Opravy jsou vítané: uprav `tools/locale_data_*.py` nebo `tools/locale_terms.py` a spusť
@@ -72,7 +72,8 @@ Příkazy pro kontrolu a sestavení jsou v [anglickém README](README.md#develop
 Vnitřní názvy prototypů mají předponu `fazery-`.
 
 ## Kompatibilita
-Factorio 2.0. Space Exploration 0.7.x a Krastorio 2 2.0.x jsou volitelné závislosti.
+Factorio 2.0 (verze modu 0.6.x) a Factorio 2.1 (verze modu 0.7.x), obě ze stejného kódu; hra sama nabídne tu správnou.
+Space Exploration 0.7.x a Krastorio 2 2.0.x / 2.1.x jsou volitelné závislosti.
 
 ## Poznámky ke kánonu
 Režimy a vzhled phaserů vycházejí z TNG/Voyageru; odpalovač torpéd je pozemní stylizace lodní zbraně.

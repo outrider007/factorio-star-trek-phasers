@@ -3,7 +3,7 @@
 *🇨🇿 Česká verze je níže / Czech version below.*
 
 Set phasers to **stun**, **kill** or **disintegrate**! Hand phasers (Type-1, 2, 3), a photon torpedo launcher,
-a phaser overload grenade and a phaser tower for Factorio 2.0. Made for fun rather than tight balance,
+a phaser overload grenade and a phaser tower for Factorio 2.0 and 2.1. Made for fun rather than tight balance,
 and designed to fit **Space Exploration** and **Krastorio 2** (both optional).
 
 ## Weapons
@@ -43,7 +43,7 @@ Energy weapon damage research boosts phasers too.
 Fully deterministic, all state is in `storage`, safe for servers.
 
 ## Languages
-All **50 languages** of Factorio 2.0. Star Trek terms follow the Memory Alpha language editions where they exist.
+All **50 languages** of Factorio. Star Trek terms follow the Memory Alpha language editions where they exist.
 Translations were not done by professional translators – corrections are very welcome
 (see the [source repository](https://github.com/outrider007/factorio-star-trek-phasers)).
 
@@ -61,15 +61,15 @@ All art and sounds are original and generated procedurally. Every sprite, icon a
 `config/visuals.lua`, so it is easy to swap in your own.
 
 ## Compatibility
-- Factorio 2.0
-- Space Exploration 0.7.x, Krastorio 2 2.0.x – optional, supported
+- Factorio 2.0 (mod 0.6.x) and 2.1 (mod 0.7.x) – the game picks the right version
+- Space Exploration 0.7.x, Krastorio 2 2.0.x / 2.1.x – optional, supported
 
 ---
 
 # 🇨🇿 Česky – Star Trek Phasery
 
 Nastav phaser na **omráčení**, **zabití** nebo **dezintegraci**! Ruční phasery, odpalovač fotonových torpéd,
-phaserový přetížený granát a phaserová věž pro Factorio 2.0. Pro zábavu, ne pro přesný balanc, navrženo
+phaserový přetížený granát a phaserová věž pro Factorio 2.0 a 2.1. Pro zábavu, ne pro přesný balanc, navrženo
 ke **Space Exploration** a **Krastoriu 2** (obojí volitelné).
 
 ## Zbraně
@@ -109,7 +109,7 @@ Výzkum poškození energetických zbraní posiluje i phasery.
 Plně deterministické, celý stav je ve `storage`, funguje na serveru.
 
 ## Jazyky
-Všech **50 jazyků** Factoria 2.0. Termíny ze Star Treku podle jazykových verzí Memory Alpha.
+Všech **50 jazyků** Factoria. Termíny ze Star Treku podle jazykových verzí Memory Alpha.
 Překlady nedělali profesionální překladatelé – opravy jsou vítané.
 
 ### Klingonština (volitelně, pro zábavu)
